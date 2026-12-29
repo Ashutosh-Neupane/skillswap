@@ -12,10 +12,11 @@ export const metadata: Metadata = {
   description: "Learn more about this skill",
 }
 
-export default function SkillDetailPage({ params }: { params: { id: string } }) {
+export default async function SkillDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   // Mock data - would come from API/database
   const skill = {
-    id: params.id,
+    id,
     title: "Web Development with React",
     teacher: "Sarah Johnson",
     teacherImage: "/diverse-classroom-teacher.png",
